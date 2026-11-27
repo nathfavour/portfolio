@@ -1,109 +1,73 @@
 import React from 'react';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { CV_CONFIG } from '../constants';
-import { Tag } from './UI';
 
 export const ProjectGrid: React.FC = () => {
-    // Render Core Systems and Protocols & Tools tiers (including Zup)
-    const gridTiers = CV_CONFIG.projectTiers.filter(t => t.name !== "Flagship");
+    const { projects } = CV_CONFIG;
 
     return (
-        <>
-            {gridTiers.map((tier) => (
-                <div key={tier.name} className="md:col-span-2 space-y-4">
-                    {/* Tier Header with OpenBricks crisp hairline boundary */}
-                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-white/10 pb-2.5">
-                        <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-pink-500"></span>
-                            <h4 className="text-sm font-extrabold uppercase tracking-wider text-white font-mono">
-                                {tier.name}
-                            </h4>
-                        </div>
-                        <span className="text-xs font-mono text-white/50">
-                            {tier.description}
-                        </span>
-                    </div>
+        <section className="space-y-2 print:space-y-1.5">
+            <div className="border-b border-white/10 pb-1">
+                <h4 className="text-xs font-mono font-bold text-white tracking-tight">
+                    Projects
+                </h4>
+            </div>
 
-                    {/* OpenBricks 4.0 Standard Action Tiles Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {tier.projects.map((p, i) => (
-                            <div 
-                                key={i}
-                                className="
-                                    p-5 bg-[#161412] border border-white/10 hover:border-white/30 
-                                    rounded-[22px] shadow-xl flex flex-col justify-between gap-4 
-                                    transition-all duration-200 group relative overflow-hidden
-                                "
-                            >
-                                <div className="space-y-3">
-                                    {/* Top: Inset Icon Well + Title + Role */}
-                                    <div className="flex items-start justify-between gap-3">
-                                        <div className="flex items-center gap-3 min-w-0">
-                                            <div className={`
-                                                w-10 h-10 rounded-xl bg-black border border-white/10 
-                                                flex items-center justify-center shrink-0 shadow-inner
-                                                group-hover:scale-105 transition-transform
-                                            `}>
-                                                <p.icon className="w-5 h-5 text-white" />
-                                            </div>
-                                            <div className="min-w-0 flex-1">
-                                                <h4 className="text-white font-bold text-base tracking-tight truncate group-hover:text-pink-400 transition-colors">
-                                                    {p.title}
-                                                </h4>
-                                                {p.role && (
-                                                    <p className="text-[11px] font-mono text-white/60 tracking-tight truncate">
-                                                        {p.role}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        {p.link && (
-                                            <a 
-                                                href={p.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="p-2 rounded-xl bg-black border border-white/10 hover:border-pink-500/40 text-white/70 hover:text-white transition-colors"
-                                                title={`View ${p.title}`}
-                                            >
-                                                <ArrowUpRight className="w-4 h-4 text-pink-400" />
-                                            </a>
+            <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-2.5 print:gap-2">
+                {projects.map((p, i) => (
+                    <div
+                        key={p.title}
+                        className={`
+                            p-3 sm:p-3.5 print:p-2.5 bg-[#161412] rounded-2xl
+                            flex flex-col justify-between gap-1.5
+                            transition-colors duration-150 group break-inside-avoid
+                            ${i === 0
+                                ? 'border border-pink-500/30 hover:border-pink-500/50'
+                                : 'border border-white/10 hover:border-white/25'}
+                        `}
+                    >
+                        <div className="space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2 min-w-0">
+                                    <div className="w-6 h-6 rounded-lg bg-black border border-white/10 flex items-center justify-center shrink-0">
+                                        <p.icon className="w-3.5 h-3.5 text-pink-400" />
+                                    </div>
+                                    <div className="flex items-baseline gap-1.5 min-w-0 truncate">
+                                        <h5 className="text-white font-bold text-xs sm:text-sm print:text-xs tracking-tight group-hover:text-pink-400 transition-colors truncate">
+                                            {p.title}
+                                        </h5>
+                                        {p.role && (
+                                            <span className="text-[10.5px] font-mono text-white/55 truncate">
+                                                · {p.role}
+                                            </span>
                                         )}
                                     </div>
-
-                                    {/* Description */}
-                                    <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-normal">
-                                        {p.desc}
-                                    </p>
                                 </div>
 
-                                {/* Bottom: Tags & Hairline Action Link */}
-                                <div className="space-y-3 pt-2 border-t border-white/10">
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {p.tags.map(t => (
-                                            <Tag key={t} className="bg-black text-white/80 border-white/10 text-[10px] sm:text-[11px]">
-                                                {t}
-                                            </Tag>
-                                        ))}
-                                    </div>
-
-                                    {p.link && (
-                                        <a 
-                                            href={p.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center justify-between text-xs font-mono text-pink-400 hover:text-pink-300 pt-1 group/link"
-                                        >
-                                            <span className="font-medium">Inspect System Proof</span>
-                                            <ChevronRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
-                                        </a>
-                                    )}
-                                </div>
+                                {p.link && (
+                                    <a
+                                        href={p.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`View ${p.title} on GitHub`}
+                                        className="text-white/60 hover:text-pink-400 transition-colors shrink-0"
+                                    >
+                                        <ArrowUpRight className="w-3.5 h-3.5 text-pink-400" />
+                                    </a>
+                                )}
                             </div>
-                        ))}
+
+                            <p className="text-[11.5px] print:text-[10.5px] text-white/80 leading-snug">
+                                {p.desc}
+                            </p>
+                        </div>
+
+                        <div className="text-[10px] font-mono text-white/55 pt-1 border-t border-white/10 truncate">
+                            {p.tags.join(' · ')}
+                        </div>
                     </div>
-                </div>
-            ))}
-        </>
+                ))}
+            </div>
+        </section>
     );
 };

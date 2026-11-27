@@ -3,17 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
-    <title>nathfavour — Systems & Autonomous Agents Engineer</title>
+    <title>nathfavour — Systems &amp; Autonomous Agents Engineer</title>
+    <meta name="description" content="Systems and autonomous agents engineer building local-first platforms, cryptographic rails, and low-level tooling." />
+    <meta property="og:title" content="nathfavour — Systems &amp; Autonomous Agents Engineer" />
+    <meta property="og:description" content="Systems and autonomous agents engineer building local-first platforms, cryptographic rails, and low-level tooling." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
-              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
               mono: ['"JetBrains Mono"', 'monospace'],
             },
             colors: {
@@ -41,6 +44,37 @@
       ::selection {
         background-color: rgba(236, 72, 153, 0.35);
         color: #ffffff;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
+      }
+
+      @media print {
+        html,
+        body {
+          width: 100%;
+          height: auto !important;
+          min-height: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background-color: #000000 !important;
+          color: #F5F2ED !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          font-size: 12px;
+        }
+        body {
+          zoom: 0.94;
+        }
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        a {
+          text-decoration: none;
+        }
       }
     </style>
   </head>
