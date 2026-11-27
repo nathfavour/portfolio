@@ -22,7 +22,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
     headerAction,
 }) => (
     <div className={`
-        relative rounded-[18px] p-4 sm:p-5 print:p-3.5 flex flex-col overflow-hidden group
+        relative h-full rounded-[18px] p-4 sm:p-5 print:p-3.5 flex flex-col overflow-hidden group
         bg-[#161412]
         border border-white/10 hover:border-white/25
         transition-colors duration-200
