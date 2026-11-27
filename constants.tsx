@@ -23,7 +23,7 @@ import { CvConfig } from './types';
  * Systems & autonomous agents engineer proof-of-work configuration.
  */
 export const CV_CONFIG: CvConfig = {
-    name: "Nath Favour",
+    name: "nathfavour",
     role: "Systems & Autonomous Agents Engineer",
     tagline: "Systems & autonomous agents engineer building local-first platforms, cryptographic rails, and low-level tooling.",
     githubUsername: "nathfavour",

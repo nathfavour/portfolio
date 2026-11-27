@@ -44,7 +44,7 @@ const App: React.FC = () => {
                 {/* Professional Footer */}
                 <footer className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-white/50">
                     <div>
-                        <span>© {new Date().getFullYear()} Nath Favour. All rights reserved.</span>
+                        <span>© {new Date().getFullYear()} nathfavour. All rights reserved.</span>
                     </div>
                     <div className="flex items-center gap-4">
                         <a href="https://github.com/nathfavour" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
