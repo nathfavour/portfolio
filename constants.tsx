@@ -15,7 +15,7 @@ import { CvConfig } from './types';
 
 export const CV_CONFIG: CvConfig = {
     name: "nathfavour",
-    role: "Systems & Autonomous Agents Engineer",
+    role: "Fullstack AI Engineer",
     tagline: "Local-first platforms, cryptographic rails & low-level tooling.",
     githubUsername: "nathfavour",
     openToWork: true,
