@@ -62,7 +62,7 @@ export const CV_CONFIG: CvConfig = {
     flagship: {
         title: "Kylrix",
         subtitle: "Flagship Workspace & AI Runtime",
-        description: "Local-first workspace with private notes, ZK passkey vaults, MCP agents & crypto checkout.",
+        description: "Local-first workspace with private notes, ZK passkey vaults, MCP agents & web3/onchain integration.",
         stack: "RxDB • Passkeys • MCP Agents • Crypto Rails",
         icon: Layers,
         modules: []
@@ -72,7 +72,7 @@ export const CV_CONFIG: CvConfig = {
         {
             title: "Kylrix",
             role: "Flagship",
-            desc: "Local-first workspace with private notes, ZK passkey vaults, MCP agents & crypto checkout.",
+            desc: "Local-first workspace with private notes, ZK passkey vaults, MCP agents & web3/onchain integration.",
             tags: ["RxDB", "Passkeys", "MCP Agents", "Crypto Rails"],
             icon: Layers,
             accentClass: "from-pink-500/20 to-pink-900/10 border-pink-500/30 text-pink-300",
@@ -133,7 +133,7 @@ export const CV_CONFIG: CvConfig = {
                 {
                     title: "Kylrix",
                     role: "Flagship",
-                    desc: "Local-first workspace with private notes, ZK passkey vaults, MCP agents & crypto checkout.",
+                    desc: "Local-first workspace with private notes, ZK passkey vaults, MCP agents & web3/onchain integration.",
                     tags: ["RxDB", "Passkeys", "MCP Agents", "Crypto Rails"],
                     icon: Layers,
                     accentClass: "from-pink-500/20 to-pink-900/10 border-pink-500/30 text-pink-300",
